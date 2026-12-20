@@ -61,7 +61,8 @@ header.bar .wrap { display: flex; align-items: center; justify-content: space-be
 [data-k="2"] { --c: #ffd93d; --glow: rgba(255, 217, 61, 0.55); }
 [data-k="3"] { --c: #3ddc97; --glow: rgba(61, 220, 151, 0.55); }
 [data-k="4"] { --c: #4cc9f0; --glow: rgba(76, 201, 240, 0.6); }
-[data-k="5"] { --c: #b388ff; --glow: rgba(179, 136, 255, 0.6); }
+[data-k="5"] { --c: #5b7cff; --glow: rgba(91, 124, 255, 0.6); }
+[data-k="6"] { --c: #b388ff; --glow: rgba(179, 136, 255, 0.6); }
 .mini a span { position: absolute; inset: auto 0 3px 0; text-align: center; font-size: 10px; font-weight: 600; color: #000; }
 
 /* ---------- hero ---------- */
@@ -75,7 +76,7 @@ header.bar .wrap { display: flex; align-items: center; justify-content: space-be
 /* ---------- signature keyboard ---------- */
 .keys-wrap { padding: 1rem 0 5rem; }
 .hint { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.9rem; }
-.keyboard { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: 200px; }
+.keyboard { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; height: 200px; }
 .module {
   position: absolute; left: -6px; right: -6px; top: -14px; height: 10px;
   background: linear-gradient(#1a1a1a, #050505); border: 1px solid #2e2e2e; border-radius: 6px; box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset;
@@ -99,7 +100,7 @@ header.bar .wrap { display: flex; align-items: center; justify-content: space-be
 .white:hover::before, .white:focus-visible::before, .white.on::before { background: var(--c); box-shadow: 0 0 14px 3px var(--glow); }
 .white:active { transform: translateY(2px); }
 .black {
-  position: absolute; top: 0; width: 7%; height: 54%;
+  position: absolute; top: 0; width: 6%; height: 54%;
   background: linear-gradient(90deg, #000 0%, #0a0a0a 45%, #000 100%); border: 1px solid #2f2f2f; border-top: none;
   box-shadow: inset 0 -5px 0 #1a1a1a, 0 6px 10px rgba(0,0,0,0.8); border-radius: 0 0 5px 5px; z-index: 1; pointer-events: none;
 }
@@ -146,6 +147,39 @@ figcaption { margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); }
 .trio img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: var(--surface); }
 .life video, .life .one { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: var(--surface); }
 
+/* music journey: a thread that fills and lights each stop as you scroll */
+.tl { position: relative; padding-left: 64px; }
+.tl-rail { position: absolute; left: 15px; top: 10px; bottom: 0; width: 2px; background: #1f1f1f; border-radius: 2px; }
+.tl-fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 2px;
+  background: linear-gradient(#ff5a5f, #ffa23a, #ffd93d, #3ddc97, #4cc9f0, #b388ff) no-repeat;
+  box-shadow: 0 0 10px rgba(255,255,255,0.18); }
+.tl-head { position: absolute; left: 50%; bottom: -5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px rgba(255,255,255,0.45); }
+.tl-item { position: relative; padding-bottom: 5rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: ""; position: absolute; left: -56px; top: 8px; width: 16px; height: 16px; border-radius: 50%;
+  background: #000; border: 2px solid #333; transition: background .35s, border-color .35s, box-shadow .35s;
+}
+.tl-item.lit::before { background: var(--dc); border-color: var(--dc); box-shadow: 0 0 16px 4px var(--dg); }
+.tl-when { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color .35s; }
+.tl-item.lit .tl-when { color: var(--dc); }
+.tl-item h3 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.2; margin: 0.3rem 0 0.9rem; }
+.tl-item > p, .tl-item .split p { max-width: 60ch; }
+.tl-item .media3 { margin-top: 1.75rem; }
+.tl-item .split { grid-template-columns: 1fr 1fr; align-items: center; }
+.tl-video { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: var(--surface); box-shadow: 0 0 0 1px #1c1c1c; }
+.tl-cap { font-family: var(--serif); font-size: 1.2rem; margin-top: 0.8rem; }
+.js .tl-body { opacity: 0.25; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .tl-item.lit .tl-body { opacity: 1; transform: none; }
+/* placeholders for titles and captions still to be written */
+.tbd { display: inline-block; color: var(--muted); font-style: italic; border: 1px dashed #3a3a3a; border-radius: 4px; padding: 0 0.5rem; }
+/* clickable, downloadable arrangement */
+.dl { position: relative; display: block; text-decoration: none; border-radius: 6px; }
+.dl img, .dl .ph { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: top; border-radius: 6px; background: #f2f2f0; box-shadow: 0 0 0 1px #1c1c1c; transition: transform .2s, box-shadow .2s; }
+.dl .ph { background: var(--surface); }
+.dl:hover img, .dl:hover .ph { transform: translateY(-3px); box-shadow: 0 0 0 1px #333, 0 10px 30px rgba(0,0,0,0.6), 0 0 22px rgba(179,136,255,0.25); }
+.dl-tag { position: absolute; right: 12px; bottom: 12px; padding: 0.35rem 0.75rem; border-radius: 999px; background: #fff; color: #000; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
+
 /* contact */
 #contact h2 { font-size: clamp(2.4rem, 6vw, 4rem); }
 .contact-list { list-style: none; margin-top: 2rem; display: grid; gap: 1rem; }
@@ -163,7 +197,14 @@ footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.85rem; border
   .life { grid-template-columns: 1fr; }
   .mini { display: none; }
   .keyboard { height: 150px; }
-  .white { font-size: 0.78rem; line-height: 1.15; text-align: center; padding: 0 2px 0.6rem; }
+  .white { font-size: 0.72rem; line-height: 1.15; text-align: center; padding: 0 2px 0.6rem; }
+  .tl { padding-left: 34px; }
+  .tl-rail { left: 6px; }
+  .tl-item::before { left: -35px; width: 14px; height: 14px; }
+  .tl-item .split { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .tl-body { transform: none; transition: none; }
 }
 @media (max-width: 480px) { .wrap { padding: 0 1.25rem; } }
 @media (prefers-reduced-motion: reduce) {
@@ -179,11 +220,12 @@ footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.85rem; border
     <a class="name-mark" href="#top">Sheng Cui</a>
     <nav class="mini" aria-label="Sections">
       <a href="#ekimul" data-k="0"><span>ekimul</span></a>
-      <a href="#research" data-k="1"><span>research</span></a>
-      <a href="#team" data-k="2"><span>team</span></a>
-      <a href="#bioreactor" data-k="3"><span>bio</span></a>
-      <a href="#life" data-k="4"><span>fun</span></a>
-      <a href="#contact" data-k="5"><span>contact</span></a>
+      <a href="#music" data-k="1"><span>music</span></a>
+      <a href="#research" data-k="2"><span>research</span></a>
+      <a href="#team" data-k="3"><span>team</span></a>
+      <a href="#bioreactor" data-k="4"><span>bio</span></a>
+      <a href="#life" data-k="5"><span>fun</span></a>
+      <a href="#contact" data-k="6"><span>contact</span></a>
     </nav>
   </div>
 </header>
@@ -206,16 +248,18 @@ footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.85rem; border
       <nav class="keyboard" aria-label="Jump to section">
         <div class="module" aria-hidden="true"></div>
         <a class="white" href="#ekimul" data-k="0" data-f="261.63">ekimul</a>
-        <a class="white" href="#research" data-k="1" data-f="293.66">research</a>
-        <a class="white" href="#team" data-k="2" data-f="329.63">project team</a>
-        <a class="white" href="#bioreactor" data-k="3" data-f="349.23">bioreactor</a>
-        <a class="white" href="#life" data-k="4" data-f="392.00">fun stuff!</a>
-        <a class="white" href="#contact" data-k="5" data-f="440.00">contact</a>
-        <!-- black keys between C-D, D-E, F-G, G-A -->
-        <span class="black" style="left:calc(100%/6*1 - 3.5%)" aria-hidden="true"></span>
-        <span class="black" style="left:calc(100%/6*2 - 3.5%)" aria-hidden="true"></span>
-        <span class="black" style="left:calc(100%/6*4 - 3.5%)" aria-hidden="true"></span>
-        <span class="black" style="left:calc(100%/6*5 - 3.5%)" aria-hidden="true"></span>
+        <a class="white" href="#music" data-k="1" data-f="293.66">music journey</a>
+        <a class="white" href="#research" data-k="2" data-f="329.63">research</a>
+        <a class="white" href="#team" data-k="3" data-f="349.23">project team</a>
+        <a class="white" href="#bioreactor" data-k="4" data-f="392.00">bioreactor</a>
+        <a class="white" href="#life" data-k="5" data-f="440.00">fun stuff!</a>
+        <a class="white" href="#contact" data-k="6" data-f="493.88">contact</a>
+        <!-- a full octave, C to B: black keys between C-D, D-E, F-G, G-A, A-B -->
+        <span class="black" style="left:calc(100%/7*1 - 3%)" aria-hidden="true"></span>
+        <span class="black" style="left:calc(100%/7*2 - 3%)" aria-hidden="true"></span>
+        <span class="black" style="left:calc(100%/7*4 - 3%)" aria-hidden="true"></span>
+        <span class="black" style="left:calc(100%/7*5 - 3%)" aria-hidden="true"></span>
+        <span class="black" style="left:calc(100%/7*6 - 3%)" aria-hidden="true"></span>
       </nav>
     </div>
   </div>
@@ -245,6 +289,81 @@ footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.85rem; border
         <img src="images/ekimul_pitch.jpg" alt="Sheng pitching ekimul at the eLab pitch event in New York City">
         <figcaption>Pitching ekimul to Cornell alumni, investors and founders at the eLab NYC pitch event, November 2026</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- MUSIC JOURNEY -->
+  <section class="block" id="music">
+    <div class="wrap">
+      <h2>Music journey</h2>
+      <p class="lede">I love to play with music. Whether it's woodwinds, piano or singing, music has inspired and enabled me to express myself, communicate with others, encode feelings and emotions, and build relationships. It has become an important part of my life.</p>
+      <div class="tl">
+        <div class="tl-rail" aria-hidden="true"><div class="tl-fill"><span class="tl-head"></span></div></div>
+
+        <article class="tl-item" style="--dc:#ff5a5f; --dg:rgba(255,90,95,0.6)">
+          <p class="tl-when">Elementary school, China</p>
+          <div class="tl-body">
+            <h3>Saxophone</h3>
+            <p>I started playing saxophone in elementary school.</p>
+            <div class="media3 two">
+              <figure><img src="images/sax_marching_band.jpg" alt="Sheng playing saxophone in a marching band"><figcaption>Playing in the marching band</figcaption></figure>
+              <figure><img src="images/sax_talent_show.jpg" alt="Sheng competing on stage at a children's talent show in China"><figcaption>Competing on stage at a children's talent show in China</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="tl-item" style="--dc:#ffa23a; --dg:rgba(255,162,58,0.6)">
+          <p class="tl-when">After middle school, moving to the US</p>
+          <div class="tl-body">
+            <h3><span class="tbd">Add a title</span></h3>
+            <p>After middle school, I moved to the US. In a completely new environment, the old piano in our rented apartment became my best friend. I started teaching myself with Synthesia.</p>
+            <div class="media3 two">
+              <figure><img src="images/piano_apartment.jpg" alt="The old piano in the rented apartment"></figure>
+              <figure><video src="images/synthesia.mp4" controls playsinline></video></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="tl-item" style="--dc:#ffd93d; --dg:rgba(255,217,61,0.55)">
+          <p class="tl-when">High school</p>
+          <div class="tl-body">
+            <h3><span class="tbd">Add a title</span></h3>
+            <p>I kept playing saxophone in my high school band and orchestra, and performed at Carnegie Hall twice.</p>
+            <div class="media3 two">
+              <figure><img src="images/carnegie.jpg" alt="Performing at Carnegie Hall"><figcaption><span class="tbd">Add a caption</span></figcaption></figure>
+              <figure><video src="images/carnegie.mp4" controls playsinline></video><figcaption><span class="tbd">Add a caption</span></figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="tl-item" style="--dc:#3ddc97; --dg:rgba(61,220,151,0.55)">
+          <p class="tl-when">Piano, continued</p>
+          <div class="tl-body">
+            <video class="tl-video" src="images/piano.mp4" controls playsinline></video>
+            <p class="tl-cap">Playing Chopin Nocturne Op. 48 No. 1 for my recital</p>
+          </div>
+        </article>
+
+        <article class="tl-item" style="--dc:#b388ff; --dg:rgba(179,136,255,0.6)">
+          <p class="tl-when">A cappella</p>
+          <div class="tl-body">
+            <div class="media3 two" style="margin-top:0.75rem">
+              <figure><img src="images/acapella.jpg" alt="A cappella performance"><p class="tl-cap">I sing bass, arrange songs and direct rehearsals for my A cappella</p></figure>
+              <figure><video src="images/pool.MP4" controls playsinline></video><p class="tl-cap">"Mercury Records" by GuoDing</p></figure>
+            </div>
+            <div class="media3 two">
+              <figure>
+                <a class="dl" href="images/acapella_arrangement.pdf" download>
+                  <img src="images/acapella_arrangement.jpg" alt="First page of Sheng's a cappella arrangement">
+                  <span class="dl-tag">Download PDF ↓</span>
+                </a>
+                <figcaption>My arrangement (click to download the PDF)</figcaption>
+              </figure>
+              <figure><video src="images/acapella_performance.mp4" controls playsinline></video><figcaption>The finished performance, after I directed the rehearsals</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -309,20 +428,8 @@ footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.85rem; border
   <section class="block" id="life">
     <div class="wrap">
       <h2>Fun stuff!</h2>
-      <p class="lede">Chopin, a cappella, fishing.</p>
+      <p class="lede">Fishing.</p>
       <div class="life">
-        <div class="wide">
-          <video src="images/piano.mp4" controls playsinline></video>
-          <h3>Playing Chopin Nocturne Op. 48 No. 1 for my recital</h3>
-        </div>
-        <div>
-          <img class="one" src="images/acapella.jpg" alt="A cappella performance">
-          <h3>I sing bass, arrange songs and direct rehearsals for my A cappella</h3>
-        </div>
-        <div>
-          <video src="images/pool.MP4" controls playsinline></video>
-          <h3>"Mercury Records" by GuoDing</h3>
-        </div>
         <div class="wide">
           <div class="trio">
             <img src="images/fish1.jpg" alt="Fish caught around Ithaca">
@@ -389,8 +496,31 @@ function play(freq) {
 }
 document.querySelectorAll('.white').forEach(k => k.addEventListener('click', () => play(+k.dataset.f)));
 
+// Music journey: fill the thread and light each stop as you scroll
+const tl = document.querySelector('.tl');
+if (tl) {
+  document.documentElement.classList.add('js');
+  const rail = tl.querySelector('.tl-rail'), fill = tl.querySelector('.tl-fill');
+  const items = tl.querySelectorAll('.tl-item');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const mark = window.innerHeight * 0.6;
+    const r = rail.getBoundingClientRect();
+    const h = Math.max(0, Math.min(r.height, mark - r.top));
+    fill.style.height = h + 'px';
+    fill.style.backgroundSize = '100% ' + r.height + 'px';
+    items.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top + 12 < mark));
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', update);
+  update();
+}
+
 // Light the key for the section you're reading
-const ids = ['ekimul', 'research', 'team', 'bioreactor', 'life', 'contact'];
+const ids = ['ekimul', 'music', 'research', 'team', 'bioreactor', 'life', 'contact'];
 const keys = document.querySelectorAll('[data-k]');
 function light(i) { keys.forEach(k => k.classList.toggle('on', +k.dataset.k === i)); }
 const obs = new IntersectionObserver(entries => {
